@@ -1,23 +1,27 @@
-# Substantive (published-value) checks for Table 1 — Fearon & Laitin (2003)
+# Substantive checks for Table 1 — Fearon & Laitin (APSR 2003)
 #
-# Benchmarks: APSR Table 1, "Prior war" row (coefficient, SE) and column Ns.
-# R replicates Stata 7.0 logit estimates to three decimal places.
-
-tab_1_prior_war_benchmark <- function() {
-  list(
-    terms = c("warl", "warl", "warl", "empwarl", "cowwarl"),
-    coef = c(-0.954, -0.849, -0.916, -0.688, -0.551),
-    se = c(0.314, 0.388, 0.312, 0.264, 0.374),
-    nobs = c(6327L, 5186L, 6327L, 6360L, 5378L)
-  )
-}
+# Expectations live in truth/tab_1.csv: Prior war coefficient and SE, plus
+# column N, for each of the five published models. The package injects
+# load_step_truth(), compare_truth_claims(), and model_term_stat() when it
+# sources this file.
 
 #' @param object List of five glm objects from `make_tab_1()`.
-#' @param tolerance Numeric tolerance for coef/se (default 0.001).
-substantive_check_tab_1 <- function(object, tolerance = 0.001) {
-  check_glm_table_benchmark(
-    object,
-    tab_1_prior_war_benchmark(),
-    tolerance = tolerance
-  )
+substantive_check_tab_1 <- function(object) {
+  stopifnot(is.list(object), length(object) == 5L)
+  claims <- load_step_truth()
+  if (is.null(claims) || !nrow(claims)) {
+    stop("Missing truth table for tab_1 (expected truth/tab_1.csv).", call. = FALSE)
+  }
+  got <- vapply(seq_len(nrow(claims)), function(i) {
+    col <- as.integer(claims$column[[i]])
+    if (is.na(col) || col < 1L || col > length(object)) {
+      stop("Unknown Table 1 column locator: ", claims$column[[i]], call. = FALSE)
+    }
+    model_term_stat(
+      object[[col]],
+      term = claims$term[[i]],
+      statistic = claims$statistic[[i]]
+    )
+  }, numeric(1))
+  compare_truth_claims(claims, got, label = "Table 1 published")
 }

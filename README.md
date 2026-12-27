@@ -2,6 +2,15 @@
 
 Folder-backed replication materials for [10.1017/S0003055403000534](https://doi.org/10.1017/S0003055403000534).
 
+## Run
+
+From this study folder. Display uses baked files in `outputs/` (for example `outputs/tab_1.html`):
+
+```r
+library(replicateEverything)
+run_replication("local", "tab_1", format = TRUE)
+```
+
 ## Layout
 
 ```
@@ -9,21 +18,18 @@ replication.yml
 data/
 code/
 outputs/
+truth/
+tests/substantive/
 tests/testthat/
 ```
 
 The [registry](https://github.com/replicate-anything/registry) holds a lightweight stub at `studies/10.1017S0003055403000534.yml` that points here (no `registry/` materials are stored in this repo).
 
-## Build display artifacts
+## Bake display artifacts
 
 From this repository root:
 
 ```r
-library(replicateEverything)
-options(
-  replicateEverything.registry_root = "../registry",
-  replicateEverything.use_sibling_packages = TRUE
-)
 replicateEverything::build_study_outputs(".", install_deps = TRUE)
 ```
 
@@ -56,13 +62,4 @@ replicateEverything::sync_study_to_registry(".")
 
 See `vignette("folder-replication-checklist", package = "replicateEverything")`.
 
-## Local development (monorepo)
-
-```r
-options(
-  replicateEverything.registry_root = "../registry",
-  replicateEverything.use_sibling_packages = TRUE
-)
-replicateEverything::run_replication("10.1017/S0003055403000534", "tab_1", format = TRUE)
-replicateEverything::run_replication("10.1017/S0003055403000534", "tab_1_stata", format = TRUE)
-```
+Stata Table 1: `run_replication("local", "tab_1_stata", format = TRUE)`. Maintainer footnote: from a monorepo checkout, set `options(replicateEverything.registry_root = "../registry", replicateEverything.use_sibling_packages = TRUE)` before registry sync.

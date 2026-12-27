@@ -70,8 +70,14 @@ test_that("run_replication executes tab_1", {
       testthat::expect_length(models, 5L)
       testthat::expect_true(all(vapply(models, inherits, logical(1), "glm")))
 
-      source(file.path(ctx$study_root, "tests/substantive/tab_1.R"), local = TRUE)
-      substantive_check_tab_1(models)
+      sub <- replicateEverything:::run_substantive_check(
+        models,
+        doi = DOI,
+        what = WHAT,
+        study_root = ctx$study_root
+      )
+      testthat::expect_true(sub$checked)
+      testthat::expect_true(sub$ok)
     }
   )
 })
