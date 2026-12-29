@@ -14,7 +14,19 @@ make_analysis_data <- function(data) {
 
   root <- Sys.getenv("REPLICATE_STUDY_ROOT", unset = "")
   if (!nzchar(root)) {
-    root <- normalizePath(file.path(".."), winslash = "/", mustWork = FALSE)
+    dir <- normalizePath(".", winslash = "/", mustWork = FALSE)
+    repeat {
+      if (file.exists(file.path(dir, "replication.yml"))) {
+        root <- dir
+        break
+      }
+      parent <- dirname(dir)
+      if (identical(parent, dir)) {
+        root <- dir
+        break
+      }
+      dir <- parent
+    }
   }
   out_dir <- file.path(root, "outputs")
   dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
