@@ -1,16 +1,16 @@
-claim_id,column,term,statistic,value_published,digits,tolerance,source
-t1_c1_warl_coef,1,warl,coef,-0.954,3,0.001,"APSR 97(1) Table 1 col 1, p.84"
-t1_c1_warl_se,1,warl,se,0.314,3,0.001,"APSR 97(1) Table 1 col 1, p.84"
-t1_c1_n,1,warl,nobs,6327,0,0,"APSR 97(1) Table 1 col 1, p.84"
-t1_c2_warl_coef,2,warl,coef,-0.849,3,0.001,"APSR 97(1) Table 1 col 2, p.84"
-t1_c2_warl_se,2,warl,se,0.388,3,0.001,"APSR 97(1) Table 1 col 2, p.84"
-t1_c2_n,2,warl,nobs,5186,0,0,"APSR 97(1) Table 1 col 2, p.84"
-t1_c3_warl_coef,3,warl,coef,-0.916,3,0.001,"APSR 97(1) Table 1 col 3, p.84"
-t1_c3_warl_se,3,warl,se,0.312,3,0.001,"APSR 97(1) Table 1 col 3, p.84"
-t1_c3_n,3,warl,nobs,6327,0,0,"APSR 97(1) Table 1 col 3, p.84"
-t1_c4_empwarl_coef,4,empwarl,coef,-0.688,3,0.001,"APSR 97(1) Table 1 col 4, p.84"
-t1_c4_empwarl_se,4,empwarl,se,0.264,3,0.001,"APSR 97(1) Table 1 col 4, p.84"
-t1_c4_n,4,empwarl,nobs,6360,0,0,"APSR 97(1) Table 1 col 4, p.84"
-t1_c5_cowwarl_coef,5,cowwarl,coef,-0.551,3,0.001,"APSR 97(1) Table 1 col 5, p.84"
-t1_c5_cowwarl_se,5,cowwarl,se,0.374,3,0.001,"APSR 97(1) Table 1 col 5, p.84"
-t1_c5_n,5,cowwarl,nobs,5378,0,0,"APSR 97(1) Table 1 col 5, p.84"
+claim_id,column,term,statistic,value_published,digits,tolerance,source,html_row,html_col
+t1_c1_warl_coef,1,warl,coef,-0.954,3,0.001,"APSR 97(1) Table 1 col 1, p.84",Prior war a,(1)
+t1_c1_warl_se,1,warl,se,0.314,3,0.001,"APSR 97(1) Table 1 col 1, p.84",Prior war a,(1)
+t1_c1_n,1,warl,nobs,6327,0,0,"APSR 97(1) Table 1 col 1, p.84",,(1)
+t1_c2_warl_coef,2,warl,coef,-0.849,3,0.001,"APSR 97(1) Table 1 col 2, p.84",Prior war a,(2)
+t1_c2_warl_se,2,warl,se,0.388,3,0.001,"APSR 97(1) Table 1 col 2, p.84",Prior war a,(2)
+t1_c2_n,2,warl,nobs,5186,0,0,"APSR 97(1) Table 1 col 2, p.84",,(2)
+t1_c3_warl_coef,3,warl,coef,-0.916,3,0.001,"APSR 97(1) Table 1 col 3, p.84",Prior war a,(3)
+t1_c3_warl_se,3,warl,se,0.312,3,0.001,"APSR 97(1) Table 1 col 3, p.84",Prior war a,(3)
+t1_c3_n,3,warl,nobs,6327,0,0,"APSR 97(1) Table 1 col 3, p.84",,(3)
+t1_c4_empwarl_coef,4,empwarl,coef,-0.688,3,0.001,"APSR 97(1) Table 1 col 4, p.84",Prior war a,(4)
+t1_c4_empwarl_se,4,empwarl,se,0.264,3,0.001,"APSR 97(1) Table 1 col 4, p.84",Prior war a,(4)
+t1_c4_n,4,empwarl,nobs,6360,0,0,"APSR 97(1) Table 1 col 4, p.84",,(4)
+t1_c5_cowwarl_coef,5,cowwarl,coef,-0.551,3,0.001,"APSR 97(1) Table 1 col 5, p.84",Prior war a,(5)
+t1_c5_cowwarl_se,5,cowwarl,se,0.374,3,0.001,"APSR 97(1) Table 1 col 5, p.84",Prior war a,(5)
+t1_c5_n,5,cowwarl,nobs,5378,0,0,"APSR 97(1) Table 1 col 5, p.84",,(5)
